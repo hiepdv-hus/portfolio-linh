@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<!--
+  ============================================================================
+  ĐỖ THỊ THÙY LINH — LANDING PAGE DẠY TIẾNG HÀN
+  Sơ cấp · Trung cấp · Cao cấp · Luyện thi TOPIK I & II (1급 → 5급)
+  ============================================================================
+
+  ẢNH & TÀI LIỆU — tất cả nằm trong thư mục images/
+      avatar.jpg        ảnh chân dung lễ tốt nghiệp (hero)
+      topik.jpg         bảng điểm TOPIK II — 5급, 217/300
+      toeic.jpg         chứng chỉ TOEIC — 945 (L 495 / R 450)
+      giaithuong2.jpg   giấy chứng nhận Giải nhất "Rung chuông vàng" 2025
+      giaithuong.jpg    giấy chứng nhận Giải nhì lồng tiếng "감정의 목소리" 2024
+      GV tiếng Hàn_DTTL_CV.pdf   bản CV đầy đủ (nút "Tải CV")
+
+  LƯU Ý VỀ SỐ LIỆU
+    · TOEIC: CV ghi 850 (07/2023), nhưng ảnh chứng chỉ trong images/ là
+      945 ngày 29/05/2026 — trang đang dùng 945 vì đó là kết quả mới nhất
+      và có ảnh chứng minh. Nếu muốn để 850 thì sửa ở 3 chỗ: khối CON SỐ,
+      thẻ chứng chỉ TOEIC, và phần HỒ SƠ.
+    · TOPIK: CV ghi 12/2025, bảng điểm ghi ngày thi 12/04/2026 — trang dùng
+      theo bảng điểm.
+
+  CẦN THAY BẰNG SỐ THẬT TRƯỚC KHI ĐĂNG
+    [ĐỊA ĐIỂM LỚP]        nơi mở lớp trực tiếp (phần Hỏi đáp)
+    Khối CẢM NHẬN         3 lời nhận xét đang là mẫu — thay bằng lời thật
+    Sĩ số 8 em/lớp        đang là con số dự kiến, xác nhận lại rồi giữ hoặc sửa
+    Link Facebook         hiện đang để trống (#) ở phần Liên hệ và footer
+
+  Zalo / điện thoại 0865 124 161 · Email Ciellinhdo@gmail.com — đã gắn sẵn
+  vào tất cả nút đăng ký.
+
+  CẤU TRÚC FILE
+    index.html   – nội dung trang (file này)
+    styles.css   – toàn bộ CSS
+    script.js    – toàn bộ JavaScript (menu, hỏi đáp, xem ảnh phóng to)
+  ============================================================================
+-->
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đỗ Thị Thùy Linh — Giáo viên tiếng Hàn: Sơ cấp, Trung cấp, Cao cấp, TOPIK</title>
+<meta name="description" content="Đỗ Thị Thùy Linh — giáo viên tiếng Hàn. Dạy từ bảng chữ 한글 đến TOPIK II 5급: sơ cấp, trung cấp, cao cấp và luyện thi TOPIK I & II. TOPIK 5, TOEIC 945, GPA 3.56/4.0.">
+<meta property="og:title" content="Đỗ Thị Thùy Linh — Giáo viên tiếng Hàn">
+<meta property="og:description" content="Từ bảng chữ 한글 đến TOPIK 5급. Lộ trình rõ ràng theo từng cấp độ, lớp nhỏ, kiểm tra tiến độ định kỳ.">
+<meta property="og:type" content="profile">
+<meta property="og:image" content="images/avatar.jpg">
+<meta name="theme-color" content="#101A2E">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Person",
+  "name":"Đỗ Thị Thùy Linh",
+  "jobTitle":"Giáo viên tiếng Hàn",
+  "description":"Giáo viên tiếng Hàn: sơ cấp, trung cấp, cao cấp và luyện thi TOPIK I & II.",
+  "image":"images/avatar.jpg",
+  "knowsAbout":["Tiếng Hàn","한국어","Luyện thi TOPIK","Ngữ pháp tiếng Hàn","Giao tiếp tiếng Hàn"],
+  "email":"Ciellinhdo@gmail.com",
+  "telephone":"+84865124161",
+  "address":{"@type":"PostalAddress","addressLocality":"Hà Đông","addressRegion":"Hà Nội","addressCountry":"VN"},
+  "alumniOf":{"@type":"CollegeOrUniversity","name":"Trường Đại học Phenikaa"}
+}
+</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23101A2E'/><text x='16' y='24' font-size='20' font-family='system-ui,sans-serif' font-weight='700' text-anchor='middle' fill='%23C8433C'>한</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=JetBrains+Mono:wght@400;700&family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+KR:wght@400;500;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ══════════════  NAV  ══════════════ -->
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top">
+      <span class="mark">린</span>
+      <b>Đỗ Thị Thùy Linh</b>
+    </a>
+    <nav class="nav-links" id="menu">
+      <a href="#captrinh">Cấp độ</a>
+      <a href="#lotrinh">Lộ trình</a>
+      <a href="#hoso">Hồ sơ</a>
+      <a href="#camnhan">Cảm nhận</a>
+      <a href="#faq">Hỏi đáp</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Mở menu" aria-expanded="false" aria-controls="menu"><span></span></button>
+    <a class="btn btn-primary" href="https://zalo.me/0865124161" target="_blank" rel="noopener">Đăng ký học</a>
+  </div>
+</header>
+
+<!-- ══════════════  BANNER  ══════════════ -->
+<main id="top">
+<section class="hero grid-bg">
+  <div class="wrap">
+    <div class="hero-grid">
+
+      <div>
+        <p class="eyebrow">한국어 · Giáo viên tiếng Hàn</p>
+        <h1>Từ bảng chữ 한글<span>đến TOPIK 5급.</span></h1>
+        <p class="lede">
+          Tôi dạy tiếng Hàn cho người mới bắt đầu, người đang mắc ở trung cấp
+          và người cần điểm TOPIK để đi du học hay đi làm. Mỗi cấp độ có giáo án
+          riêng — bạn luôn biết mình đang ở đâu trên đường tới 급 tiếp theo.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="https://zalo.me/0865124161" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.1 9.1 0 0 1-2.6-.4L3 21l1.6-4.2A8.2 8.2 0 0 1 3 11.5C3 6.8 7 3 12 3s9 3.8 9 8.5z"/></svg>
+            Đăng ký học thử
+          </a>
+          <a class="btn btn-ghost" href="#captrinh">Xem các cấp độ</a>
+        </div>
+        <p class="hero-note"><span class="dot"></span> Đang nhận lớp mới · Học online &amp; trực tiếp tại Hà Nội</p>
+      </div>
+
+      <!-- ẢNH CHÂN DUNG -->
+      <div>
+        <figure class="portrait">
+          <div class="ph-hint">
+            <div>
+              <b>Ảnh chân dung</b>
+              <em>images/avatar.jpg</em>
+              <i>Không tải được ảnh.<br>Kiểm tra lại thư mục images/.</i>
+            </div>
+          </div>
+          <img
+            src="images/avatar.jpg"
+            alt="Đỗ Thị Thùy Linh — giáo viên tiếng Hàn, ảnh lễ tốt nghiệp ngành Ngôn ngữ Hàn Quốc"
+            onerror="this.remove()">
+          <figcaption class="portrait-badge">Đỗ Thị Thùy Linh <s>·</s> Cử nhân Ngôn ngữ Hàn Quốc</figcaption>
+        </figure>
+        <p class="portrait-credit">Đại học Phenikaa · Khoa Ngôn ngữ Hàn Quốc</p>
+      </div>
+
+    </div>
+
+    <!-- ── CHỨNG CHỈ — bằng chứng năng lực, bấm vào xem ảnh gốc ── -->
+    <div class="certs">
+      <a class="cert" href="images/topik.jpg" data-zoom data-cap="Bảng điểm TOPIK II — 5급 · 217/300 · ngày thi 12/04/2026">
+        <div class="cert-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14.5L7 22l5-2.6L17 22l-1.5-7.5"/></svg>
+        </div>
+        <div class="cert-body">
+          <small>한국어능력시험 · TOPIK II</small>
+          <b>5급 <s>—</s> 217/300</b>
+          <p>Nghe 82 · Viết 65 · Đọc 70 — cấp độ cao nhất trong hai cấp của TOPIK II mà tôi đang dạy tới.</p>
+        </div>
+        <span class="cert-go">Xem bảng điểm
+          <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></i>
+        </span>
+      </a>
+      <a class="cert" href="images/toeic.jpg" data-zoom data-cap="Chứng chỉ TOEIC Listening &amp; Reading — 945 điểm · ngày thi 29/05/2026">
+        <div class="cert-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
+        </div>
+        <div class="cert-body">
+          <small>TOEIC Listening &amp; Reading</small>
+          <b>945 <s>—</s> L 495 / R 450</b>
+          <p>Tiếng Anh dùng để đối chiếu ngữ pháp và giải thích cho học viên đã quen tư duy tiếng Anh.</p>
+        </div>
+        <span class="cert-go">Xem chứng chỉ
+          <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></i>
+        </span>
+      </a>
+    </div>
+
+    <!-- ── SIGNATURE: bảng cấp độ ── -->
+    <div class="board" id="captrinh">
+      <div class="board-top">
+        <i></i><i></i><i></i><b>bảng cấp độ — 한국어 능력 단계</b>
+      </div>
+      <div class="board-scroll">
+        <table class="board-tb">
+          <thead>
+            <tr><th>#</th><th>Cấp độ</th><th>Nội dung chính</th><th>Đầu ra</th><th>Thời lượng</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="c-id">01</td><td class="c-name">Sơ cấp 1 <s>초급</s></td><td class="c-exam">Bảng chữ 한글, quy tắc phát âm, chào hỏi, số đếm, 100+ mẫu câu nền</td><td><span class="verdict">TOPIK I <b>1급</b></span></td><td class="c-time">2 – 3 tháng</td></tr>
+            <tr><td class="c-id">02</td><td class="c-name">Sơ cấp 2 <s>초급</s></td><td class="c-exam">Ngữ pháp sơ cấp, ~1.500 từ vựng, hội thoại đời sống hằng ngày</td><td><span class="verdict">TOPIK I <b>2급</b></span></td><td class="c-time">2 – 3 tháng</td></tr>
+            <tr><td class="c-id">03</td><td class="c-name">Trung cấp 1 <s>중급</s></td><td class="c-exam">Ngữ pháp trung cấp, kính ngữ, đọc hiểu đoạn văn, nghe hội thoại dài</td><td><span class="verdict blue">TOPIK II <b>3급</b></span></td><td class="c-time">3 tháng</td></tr>
+            <tr><td class="c-id">04</td><td class="c-name">Trung cấp 2 <s>중급</s></td><td class="c-exam">Từ vựng theo chủ đề, viết đoạn 200–300 chữ, nghe bản tin</td><td><span class="verdict blue">TOPIK II <b>4급</b></span></td><td class="c-time">3 tháng</td></tr>
+            <tr><td class="c-id">05</td><td class="c-name">Cao cấp <s>고급</s></td><td class="c-exam">Văn viết học thuật, thành ngữ – tục ngữ, tranh luận theo chủ đề xã hội</td><td><span class="verdict gold">TOPIK II <b>5급</b></span></td><td class="c-time">3 – 4 tháng</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="board-foot">Thời lượng tính theo lịch học 2 buổi/tuần. Có bài kiểm tra xếp lớp trước khi bắt đầu — bạn vào đúng chặng của mình, không học lại thứ đã biết.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════  CON SỐ  ══════════════ -->
+<section class="stats">
+  <div class="wrap stats-in">
+    <div class="stat"><b>5급</b><span>TOPIK II — 217/300</span></div>
+    <div class="stat"><b>3.56</b><span>GPA/4.0 ngành Ngôn ngữ Hàn Quốc</span></div>
+    <div class="stat"><b>945</b><span>TOEIC Listening &amp; Reading</span></div>
+    <div class="stat"><b>4</b><span>giải thưởng &amp; học bổng tiếng Hàn</span></div>
+  </div>
+</section>
+
+<!-- ══════════════  CÁC HƯỚNG HỌC  ══════════════ -->
+<section class="paper" id="khoahoc">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="eyebrow">과정 · Bốn hướng học</p>
+      <h2>Sơ cấp, trung cấp, cao cấp và luyện đề — bốn việc khác nhau.</h2>
+      <p class="lede">Người mới cần phát âm đúng ngay từ đầu. Người trung cấp thường tắc ở ngữ pháp gần nghĩa. Người cao cấp cần văn viết. Còn luyện TOPIK lại là chuyện chiến thuật làm bài. Tôi tách riêng, mỗi hướng có giáo án và cách kiểm tra riêng.</p>
+    </div>
+
+    <div class="tracks">
+      <article class="track reveal">
+        <span class="track-ko">초급</span>
+        <svg class="track-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v18h5.5a2.5 2.5 0 0 0 2.5-2.5z"/></svg>
+        <h3>Tiếng Hàn sơ cấp</h3>
+        <p>Bắt đầu từ con số 0: đọc được, viết được và nói được những câu đầu tiên trong vài tuần.</p>
+        <ul>
+          <li>Bảng chữ 한글 và quy tắc biến âm (받침, 연음)</li>
+          <li>Ngữ pháp sơ cấp: thì, kính ngữ cơ bản, trợ từ</li>
+          <li>Hội thoại đời sống: mua sắm, chỉ đường, đặt món</li>
+          <li>Luyện phát âm 1–1, sửa ngay trong buổi học</li>
+        </ul>
+        <p class="who">Người mới hoàn toàn · mục tiêu TOPIK I</p>
+      </article>
+
+      <article class="track reveal">
+        <span class="track-ko">중급</span>
+        <svg class="track-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5h7a2 2 0 0 1 2 2V20a2.4 2.4 0 0 0-2-1.6H3z"/><path d="M21 6.5h-7a2 2 0 0 0-2 2V20a2.4 2.4 0 0 1 2-1.6h7z"/></svg>
+        <h3>Tiếng Hàn trung cấp</h3>
+        <p>Chặng nhiều người bỏ cuộc nhất. Trọng tâm là phân biệt các mẫu ngữ pháp gần giống nhau.</p>
+        <ul>
+          <li>So sánh cặp ngữ pháp dễ nhầm theo ngữ cảnh thật</li>
+          <li>Đọc hiểu bài dài, nghe hội thoại tốc độ tự nhiên</li>
+          <li>Viết đoạn có bố cục, có liên từ, đúng văn phong</li>
+          <li>Nói theo chủ đề: công việc, học tập, xã hội</li>
+        </ul>
+        <p class="who">Đã xong sơ cấp · mục tiêu TOPIK 3–4급</p>
+      </article>
+
+      <article class="track reveal">
+        <span class="track-ko">고급</span>
+        <svg class="track-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.5 5.4L20 9.2l-4 4 1 5.8L12 16.2 7 19l1-5.8-4-4 5.5-.8z"/></svg>
+        <h3>Tiếng Hàn cao cấp</h3>
+        <p>Dùng tiếng Hàn để làm việc và viết bài, không chỉ để nói chuyện.</p>
+        <ul>
+          <li>Văn viết học thuật và văn bản công việc</li>
+          <li>Thành ngữ, tục ngữ, cách nói của người bản xứ</li>
+          <li>Đọc báo, xem tin, tóm tắt và bình luận</li>
+          <li>Tranh luận theo chủ đề xã hội, kinh tế, văn hóa</li>
+        </ul>
+        <p class="who">Đã có 4급 · mục tiêu TOPIK 5급</p>
+      </article>
+
+      <article class="track reveal">
+        <span class="track-ko">토픽</span>
+        <svg class="track-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5h11l3.5 3.5v13.5H5z"/><path d="M8.5 12.5l2.2 2.2 4.5-4.5"/></svg>
+        <h3>Luyện thi TOPIK I &amp; II</h3>
+        <p>Ôn theo đúng cấu trúc đề và bấm giờ như thi thật, từ 1급 lên tới 5급.</p>
+        <ul>
+          <li>Bóc tách từng dạng câu hỏi nghe – đọc</li>
+          <li>Viết 쓰기 51–54: dàn ý mẫu và cách chấm điểm</li>
+          <li>Đề thi các kỳ gần nhất, chữa chi tiết từng câu sai</li>
+          <li>Thi thử đúng giờ, có bảng điểm ước lượng theo 급</li>
+        </ul>
+        <p class="who">Mọi trình độ · có hạn nộp hồ sơ cụ thể</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════  LỘ TRÌNH  ══════════════ -->
+<section class="paper" id="lotrinh" style="padding-top:0">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="eyebrow">학습 과정 · Lộ trình</p>
+      <h2>Bạn biết trước mình học gì, trong bao lâu.</h2>
+      <p class="lede">Không có buổi nào học ngẫu hứng. Mỗi chặng có mục tiêu đo được — hết chặng là bạn làm được một việc cụ thể bằng tiếng Hàn, chứ không phải "đã học qua".</p>
+    </div>
+
+    <div class="steps">
+      <div class="step reveal"><div class="step-n">Chặng 1 <s>한글</s></div><div><h3>Bảng chữ cái và phát âm</h3><p>Nguyên âm, phụ âm, 받침 và các quy tắc biến âm. Đọc trơn được mọi từ tiếng Hàn dù chưa hiểu nghĩa. Đây là chặng quyết định giọng của bạn về sau, nên tôi sửa từng âm một.</p></div><div class="step-t">2 – 3 tuần</div></div>
+      <div class="step reveal"><div class="step-n">Chặng 2 <s>기초</s></div><div><h3>Ngữ pháp nền và giao tiếp sơ cấp</h3><p>Thì hiện tại – quá khứ – tương lai, trợ từ, kính ngữ 존댓말, mẫu câu hỏi đáp. Kết thúc chặng là bạn tự giới thiệu, hỏi đường, gọi món và nhắn tin bằng tiếng Hàn.</p></div><div class="step-t">6 – 10 tuần</div></div>
+      <div class="step reveal"><div class="step-n">Chặng 3 <s>중급</s></div><div><h3>Trung cấp và mở rộng từ vựng</h3><p>Các mẫu ngữ pháp gần nghĩa, liên từ, cách nói gián tiếp, từ vựng theo chủ đề. Bắt đầu đọc bài dài và nghe tốc độ tự nhiên. Đây là phần tạo ra khoảng cách giữa 3급 và 4급.</p></div><div class="step-t">10 – 12 tuần</div></div>
+      <div class="step reveal"><div class="step-n">Chặng 4 <s>실전</s></div><div><h3>Luyện đề TOPIK và thi thử</h3><p>Mỗi tuần một đề đúng format, đúng thời gian. Sau mỗi lần thi thử là buổi chữa riêng: sai ở dạng nào, vì sao sai, lần sau tránh thế nào. Bài viết 쓰기 được chấm theo thang điểm thật.</p></div><div class="step-t">4 – 8 tuần</div></div>
+    </div>
+    <p class="total reveal"><b>Trung bình 4 – 6 tháng để đi từ số 0 lên TOPIK I,</b> và khoảng một năm cho mốc 3–4급 nếu học đều 2 buổi mỗi tuần.</p>
+  </div>
+</section>
+
+<!-- ══════════════  CÁCH HỌC  ══════════════ -->
+<section class="dark grid-bg" id="cachhoc">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="eyebrow">수업 방식 · Cách học ở lớp tôi</p>
+      <h2>Học viên phải mở miệng nói tiếng Hàn ngay từ buổi đầu.</h2>
+      <p class="lede">Tiếng Hàn học để dùng, không phải để chép. Mỗi buổi đều có phần luyện nói và tôi sửa phát âm tại chỗ. Ngoài giờ, bạn có bài tập, có bài kiểm tra định kỳ, và có người trả lời khi bạn tắc.</p>
+    </div>
+
+    <div class="methods">
+      <article class="method reveal">
+        <p class="method-kind">Trong từng buổi</p>
+        <h3>Nói trước, chép sau</h3>
+        <p>Mỗi mẫu ngữ pháp mới đều được đưa vào hội thoại ngay trong buổi. Tôi sửa phát âm và ngữ điệu tại chỗ — sai phát âm để lâu thì rất khó sửa lại.</p>
+      </article>
+      <article class="method reveal">
+        <p class="method-kind">Ngoài giờ</p>
+        <h3>Giáo án và tài liệu soạn riêng</h3>
+        <p>Giáo án bám theo mục tiêu của từng lớp, kèm từ vựng theo chủ đề, bài tập ngữ pháp và nguồn nghe thật: tin tức, phỏng vấn, chương trình truyền hình Hàn.</p>
+      </article>
+      <article class="method reveal">
+        <p class="method-kind">Định kỳ</p>
+        <h3>Kiểm tra và báo tiến độ</h3>
+        <p>Bài kiểm tra sau mỗi chặng để biết chắc bạn đã đủ nền đi tiếp. Học viên nhỏ tuổi thì phụ huynh nhận báo cáo: con mạnh kỹ năng nào, yếu chỗ nào, đang ở đâu so với lộ trình.</p>
+      </article>
+      <article class="method reveal">
+        <p class="method-kind">Khi cần</p>
+        <h3>Luyện phỏng vấn &amp; văn hóa Hàn</h3>
+        <p>Tôi đã hỗ trợ học viên luyện trả lời phỏng vấn tại Đại sứ quán và từng làm phiên dịch Việt – Hàn, nên phần này dạy theo tình huống thật chứ không theo mẫu có sẵn.</p>
+      </article>
+    </div>
+
+    <div class="tool-block reveal">
+      <div class="tool-row"><b>Giáo trình</b><div class="tags"><span class="tag">Seoul 한국어</span><span class="tag">Sogang 한국어</span><span class="tag">완벽 대비 TOPIK</span><span class="tag">Tài liệu tự soạn</span></div></div>
+      <div class="tool-row"><b>Kỹ năng</b><div class="tags"><span class="tag">듣기 Nghe</span><span class="tag">말하기 Nói</span><span class="tag">읽기 Đọc</span><span class="tag">쓰기 Viết</span><span class="tag">Phát âm</span></div></div>
+      <div class="tool-row"><b>Hình thức</b><div class="tags"><span class="tag">Online 1–1</span><span class="tag">Lớp nhóm nhỏ</span><span class="tag">Trực tiếp tại Hà Nội</span><span class="tag">Thi thử định kỳ</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════  HỒ SƠ  ══════════════ -->
+<section class="paper" id="hoso">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="eyebrow">프로필 · Hồ sơ</p>
+      <h2>Người đứng lớp là ai.</h2>
+      <p class="lede">Cử nhân Ngôn ngữ Hàn Quốc — Đại học Phenikaa. Vừa đi dạy vừa đi làm trong môi trường tiếng Hàn, nên thứ tôi đưa vào bài giảng là tiếng Hàn đang được dùng thật.</p>
+    </div>
+
+    <div class="cv-grid">
+      <!-- Học vấn -->
+      <div class="cv-col reveal">
+        <p class="cv-kind">학력 · Học vấn</p>
+        <div class="cv-item">
+          <div class="cv-head"><b>Trường Đại học Phenikaa</b><time>10/2022 – Hiện tại</time></div>
+          <p class="cv-role">Cử nhân ngành Ngôn ngữ Hàn Quốc</p>
+          <ul>
+            <li><b>GPA 3.56/4.0</b></li>
+            <li>Tiếng Hàn thực hành: <b>9,6 – 9,25 – 9,4</b></li>
+            <li>Tiếng Hàn cao cấp: <b>8,9 – A+</b></li>
+            <li>Ngữ pháp tiếng Hàn: <b>8,5 – A</b></li>
+          </ul>
+        </div>
+        <p class="cv-kind" style="margin-top:34px">자격증 · Chứng chỉ</p>
+        <div class="cv-item">
+          <ul class="cv-flat">
+            <li><b>TOPIK II 5급</b> — 217/300 (Nghe 82 · Viết 65 · Đọc 70)</li>
+            <li><b>TOEIC 945</b> — Listening 495 / Reading 450</li>
+            <li><b>MOS 2019</b> — Word 935 · Excel 900</li>
+          </ul>
+        </div>
+        <a class="btn btn-line" href="images/GV%20ti%E1%BA%BFng%20H%C3%A0n_DTTL_CV.pdf" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 10.5L12 15l4.5-4.5M4 20h16"/></svg>
+          Tải CV đầy đủ (PDF)
+        </a>
+      </div>
+
+      <!-- Kinh nghiệm -->
+      <div class="cv-col reveal">
+        <p class="cv-kind">경력 · Kinh nghiệm</p>
+        <div class="cv-item">
+          <div class="cv-head"><b>Funix</b><time>02/2025 – Hiện tại</time></div>
+          <p class="cv-role">Gia sư tiếng Hàn online</p>
+          <ul>
+            <li>Dạy học viên nhiều độ tuổi và trình độ theo hình thức trực tuyến</li>
+            <li>Hướng dẫn ôn TOPIK, phát triển đủ bốn kỹ năng nghe – nói – đọc – viết</li>
+            <li>Soạn giáo án, tài liệu và bài kiểm tra đánh giá định kỳ</li>
+          </ul>
+        </div>
+        <div class="cv-item">
+          <div class="cv-head"><b>Du học Hàn Quốc Meraki</b><time>05/2025 – 10/2025</time></div>
+          <p class="cv-role">Giáo viên tiếng Hàn</p>
+          <ul>
+            <li>Dẫn dắt các nhóm học sinh đa dạng độ tuổi hoàn thành sơ cấp và đầu trung cấp</li>
+            <li>Ôn luyện TOPIK I và TOPIK II — có học viên đạt <b>TOPIK 3급</b></li>
+            <li>Hỗ trợ học viên luyện trả lời phỏng vấn tại Đại sứ quán</li>
+          </ul>
+        </div>
+        <div class="cv-item">
+          <div class="cv-head"><b>WorldK Hà Nội</b><time>01/2026 – 04/2026</time></div>
+          <p class="cv-role">Trợ lý giám đốc</p>
+          <ul>
+            <li>Thông dịch Việt – Hàn khi làm việc với đối tác và khách hàng quốc tế</li>
+            <li>Theo dõi lịch trình, truyền đạt thông tin giữa các bên</li>
+          </ul>
+        </div>
+        <div class="cv-item">
+          <div class="cv-head"><b>Phòng Hợp tác Đối ngoại — ĐH Phenikaa</b><time>11/2023 – 02/2025</time></div>
+          <p class="cv-role">Cộng tác viên hỗ trợ hoạt động trao đổi quốc tế</p>
+          <ul>
+            <li>Tổ chức sự kiện và hoạt động giao lưu văn hóa — trung bình 4 sự kiện/tháng</li>
+            <li>Đồng hành cùng sinh viên trao đổi Hàn Quốc, dẫn tour giới thiệu Hà Nội</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Thành tích -->
+    <div class="awards">
+      <p class="cv-kind reveal">수상 · Thành tích</p>
+      <div class="award-grid">
+        <a class="award reveal" href="images/giaithuong2.jpg" data-zoom data-cap="Giấy chứng nhận Giải nhất cuộc thi “Rung chuông vàng” — Khoa Ngôn ngữ Hàn Quốc, ĐH Phenikaa, 2025">
+          <span class="award-img"><img src="images/giaithuong2.jpg" alt="Giấy chứng nhận Giải nhất cuộc thi Rung chuông vàng" loading="lazy"></span>
+          <span class="award-body">
+            <em>2025</em>
+            <b>Giải nhất — Cuộc thi "Rung chuông vàng"</b>
+            <i>Kỷ niệm 5 năm thành lập Khoa Ngôn ngữ Hàn Quốc, ĐH Phenikaa</i>
+          </span>
+        </a>
+        <a class="award reveal" href="images/giaithuong.jpg" data-zoom data-cap="Giấy chứng nhận Giải nhì cuộc thi lồng tiếng “감정의 목소리” — Khoa tiếng Hàn Quốc, ĐH Phenikaa, 2024">
+          <span class="award-img"><img src="images/giaithuong.jpg" alt="Giấy chứng nhận Giải nhì cuộc thi lồng tiếng Tiếng nói cảm xúc" loading="lazy"></span>
+          <span class="award-body">
+            <em>2024</em>
+            <b>Giải nhì — Cuộc thi lồng tiếng "감정의 목소리"</b>
+            <i>Tiếng nói cảm xúc — Khoa tiếng Hàn Quốc, ĐH Phenikaa</i>
+          </span>
+        </a>
+        <div class="award award-text reveal">
+          <span class="award-body">
+            <em>2024</em>
+            <b>Giải ba — Sân khấu hóa Văn học Hàn Quốc 2024</b>
+            <i>Cuộc thi sân khấu hóa tác phẩm văn học Hàn Quốc</i>
+          </span>
+        </div>
+        <div class="award award-text reveal">
+          <span class="award-body">
+            <em>2021</em>
+            <b>Học bổng khuyến khích học tập</b>
+            <i>Dành cho sinh viên có kết quả học tập xuất sắc</i>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════  CẢM NHẬN  ══════════════
+     ⚠ BA LỜI NHẬN XÉT DƯỚI ĐÂY LÀ MẪU — thay bằng lời thật của học viên
+        trước khi đăng trang. Một câu bịa sẽ làm hỏng đúng thứ mà trang
+        này sinh ra để xây dựng.
+-->
+<section class="paper" id="camnhan" style="padding-top:0">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="eyebrow">후기 · Học viên nói gì</p>
+      <h2>Điều thay đổi rõ nhất là các bạn dám mở miệng nói.</h2>
+    </div>
+    <div class="quotes">
+      <blockquote class="quote reveal">
+        <span class="quote-mark">“</span>
+        <p>Em học 한글 ở nhà mãi vẫn đọc sai 받침. Cô Linh sửa từng âm trong hai buổi đầu, giờ em đọc trơn được cả bài đọc trong sách. Đi học mà không thấy sợ nói nữa.</p>
+        <footer>Học viên lớp sơ cấp — Hà Nội</footer>
+      </blockquote>
+      <blockquote class="quote reveal">
+        <span class="quote-mark">“</span>
+        <p>Em bị tắc ở trung cấp gần một năm vì mấy mẫu ngữ pháp cứ na ná nhau. Cô cho ví dụ theo tình huống thật nên em nhớ được sự khác nhau. Kỳ vừa rồi em đạt 3급.</p>
+        <footer>Học viên luyện TOPIK II</footer>
+      </blockquote>
+      <blockquote class="quote reveal">
+        <span class="quote-mark">“</span>
+        <p>Con tôi học online với cô Linh, mỗi tháng tôi đều nhận báo cáo con đang mạnh yếu ở đâu. Tôi không biết tiếng Hàn nhưng vẫn nắm được tình hình của con.</p>
+        <footer>Phụ huynh học viên lớp online</footer>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════  HỎI ĐÁP  ══════════════ -->
+<section class="paper" id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="eyebrow">자주 묻는 질문 · Hỏi đáp</p>
+      <h2>Những câu học viên hay hỏi nhất.</h2>
+    </div>
+    <div class="faq">
+      <div class="qa">
+        <button class="qa-q" aria-expanded="false"><span>Tôi chưa biết một chữ tiếng Hàn nào, bắt đầu được không?</span><i>+</i></button>
+        <div class="qa-a"><p>Được, và đó là nhóm học viên tôi dạy nhiều nhất. Buổi đầu chúng ta bắt đầu từ bảng chữ 한글 — hầu hết học viên đọc được chữ tiếng Hàn sau khoảng 2 – 3 tuần. Điều kiện thật sự chỉ là bạn học đều và chịu mở miệng nói.</p></div>
+      </div>
+      <div class="qa">
+        <button class="qa-q" aria-expanded="false"><span>Học bao lâu thì thi được TOPIK?</span><i>+</i></button>
+        <div class="qa-a"><p>Từ con số 0 lên TOPIK I (1–2급) thường mất 4 – 6 tháng với lịch 2 buổi mỗi tuần. Lên 3–4급 thì khoảng một năm, và 5급 cần thêm 3 – 4 tháng nữa. Bài kiểm tra xếp lớp ở buổi đầu sẽ cho biết chính xác bạn đang ở đâu — tôi không hứa mốc thời gian trước khi biết trình độ hiện tại của bạn.</p></div>
+      </div>
+      <div class="qa">
+        <button class="qa-q" aria-expanded="false"><span>Tôi đang mắc ở trung cấp mãi không lên được, lớp có giúp được không?</span><i>+</i></button>
+        <div class="qa-a"><p>Đây là tình huống phổ biến nhất. Phần lớn nguyên nhân là các mẫu ngữ pháp gần nghĩa bị học rời rạc, và vốn từ chưa đủ để đọc bài dài. Tôi kiểm tra để tìm đúng chỗ hổng, rồi dạy ngữ pháp theo cặp so sánh trong ngữ cảnh thật thay vì học thuộc từng mẫu riêng lẻ.</p></div>
+      </div>
+      <div class="qa">
+        <button class="qa-q" aria-expanded="false"><span>Học online hay học trực tiếp?</span><i>+</i></button>
+        <div class="qa-a"><p>Cả hai. Lớp online học qua phòng học trực tuyến, có tài liệu chia sẻ màn hình và bài tập nộp lại sau mỗi buổi — tôi vẫn theo dõi được tiến độ từng người. Lớp trực tiếp mở tại [ĐỊA ĐIỂM LỚP]. Chất lượng theo dõi tiến độ là như nhau.</p></div>
+      </div>
+      <div class="qa">
+        <button class="qa-q" aria-expanded="false"><span>Một lớp bao nhiêu học viên? Có lớp kèm riêng không?</span><i>+</i></button>
+        <div class="qa-a"><p>Tối đa 8 người một lớp, và có lớp kèm 1–1 cho người cần gấp điểm TOPIK hoặc luyện phỏng vấn. Tôi giữ sĩ số nhỏ vì phần quan trọng nhất là mỗi người phải được nói và được sửa trong từng buổi — việc đó không làm được ở lớp đông.</p></div>
+      </div>
+      <div class="qa">
+        <button class="qa-q" aria-expanded="false"><span>Có hỗ trợ luyện phỏng vấn du học Hàn Quốc không?</span><i>+</i></button>
+        <div class="qa-a"><p>Có. Tôi từng hỗ trợ học viên luyện trả lời câu hỏi phỏng vấn tại Đại sứ quán, và đã làm thông dịch Việt – Hàn trong môi trường doanh nghiệp. Phần này luyện theo tình huống thật: câu hỏi hay gặp, cách trả lời tự nhiên và cách giữ bình tĩnh khi bị hỏi ngoài kịch bản.</p></div>
+      </div>
+      <div class="qa">
+        <button class="qa-q" aria-expanded="false"><span>Học phí và cách đăng ký thế nào?</span><i>+</i></button>
+        <div class="qa-a"><p>Học phí tính theo khóa và theo hình thức lớp, tôi báo cụ thể sau buổi trao đổi đầu tiên. Buổi đầu là buổi học thử: bạn làm bài kiểm tra xếp lớp, chúng ta trao đổi về mục tiêu và lộ trình phù hợp. Sau buổi đó bạn quyết định có học tiếp hay không. Nhắn Zalo 0865 124 161 để đặt lịch.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════  LIÊN HỆ  ══════════════ -->
+<section class="contact" id="lienhe">
+  <div class="wrap">
+    <div class="contact-card reveal">
+      <p class="eyebrow">다음 단계 · Bước tiếp theo</p>
+      <h2>Bắt đầu bằng một buổi học thử.</h2>
+      <p class="lede">Nhắn cho tôi trình độ hiện tại của bạn, mục tiêu (giao tiếp, TOPIK mấy 급, du học hay đi làm) và lịch rảnh trong tuần. Tôi sẽ trả lời trong vòng 24 giờ kèm lộ trình đề xuất cụ thể.</p>
+      <div class="contact-cta">
+        <a class="btn btn-primary" href="https://zalo.me/0865124161" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.1 9.1 0 0 1-2.6-.4L3 21l1.6-4.2A8.2 8.2 0 0 1 3 11.5C3 6.8 7 3 12 3s9 3.8 9 8.5z"/></svg>
+          Đăng ký học qua Zalo
+        </a>
+        <a class="btn btn-ghost" href="tel:0865124161">Gọi 0865 124 161</a>
+      </div>
+      <div class="contact-list">
+        <a href="https://zalo.me/0865124161" target="_blank" rel="noopener"><small>Zalo</small><b>0865 124 161</b></a>
+        <a href="mailto:Ciellinhdo@gmail.com?subject=Đăng%20ký%20học%20thử%20tiếng%20Hàn&amp;body=Xin%20chào%20cô%20Linh%2C%0A%0AHọ%20tên%3A%0ATrình%20độ%20tiếng%20Hàn%20hiện%20tại%3A%0AMục%20tiêu%20(giao%20tiếp%20%2F%20TOPIK%20mấy%20cấp%20%2F%20du%20học%20%2F%20đi%20làm)%3A%0AHình%20thức%20mong%20muốn%20(online%20%2F%20trực%20tiếp)%3A%0ALịch%20rảnh%20trong%20tuần%3A%0A%0ACảm%20ơn%20cô."><small>Email</small><b>Ciellinhdo@gmail.com</b></a>
+        <div><small>Khu vực</small><b>Hà Đông, Hà Nội</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap foot-in">
+    <span>© <span id="yr">2026</span> Đỗ Thị Thùy Linh — Giáo viên tiếng Hàn</span>
+    <span>초급 · 중급 · 고급 · TOPIK I &amp; II — <a href="images/GV%20ti%E1%BA%BFng%20H%C3%A0n_DTTL_CV.pdf" target="_blank" rel="noopener" style="color:var(--gold)">Xem CV</a></span>
+  </div>
+</footer>
+
+<!-- khung xem ảnh phóng to -->
+<div class="zoom" id="zoom" hidden>
+  <button class="zoom-x" id="zoomClose" aria-label="Đóng">×</button>
+  <figure class="zoom-in">
+    <img id="zoomImg" src="" alt="">
+    <figcaption id="zoomCap"></figcaption>
+  </figure>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
